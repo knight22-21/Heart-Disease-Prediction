@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Predictor Portal</title>
+    <!-- Utilizing Tailwind CSS for modern aesthetics -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6 text-gray-800">
+
+    <div class="max-w-4xl w-full">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-900 tracking-tight mb-2">CardioRisk Insight Model</h1>
+            <p class="text-gray-500">Enter clinical parameters below to evaluate early cardiovascular risk utilizing our isolated Logistic Regression Pipeline.</p>
+        </div>
+
+        <!-- Layout -->
+        <div class="flex flex-col md:flex-row gap-8">
+            
+            <!-- Form Section -->
+            <div class="w-full md:w-2/3 glass-panel rounded-2xl p-8">
+                <form id="predictionForm" class="space-y-6">
+                    <!-- General Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Age</label>
+                            <input type="number" name="age" id="age" required class="form-input" placeholder="e.g. 45" />
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Sex</label>
+                            <select name="sex" id="sex" required class="form-input">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Chest Pain Type (cp)</label>
+                            <select name="cp" id="cp" required class="form-input">
+                                <option value="typical angina">Typical Angina</option>
+                                <option value="atypical angina">Atypical Angina</option>
+                                <option value="non-anginal">Non-anginal Pain</option>
+                                <option value="asymptomatic">Asymptomatic</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Resting BP (trestbps)</label>
+                            <input type="number" step="0.1" name="trestbps" id="trestbps" class="form-input" placeholder="e.g. 120" />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Cholesterol (chol)</label>
+                            <input type="number" step="0.1" name="chol" id="chol" class="form-input" placeholder="e.g. 230" />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Fasting Blood Sugar > 120 (fbs)</label>
+                            <select name="fbs" id="fbs" class="form-input">
+                                <option value="false">False</option>
+                                <option value="true">True</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Resting ECG Results</label>
+                            <select name="restecg" id="restecg" class="form-input">
+                                <option value="normal">Normal</option>
+                                <option value="st-t abnormality">ST-T Abnormality</option>
+                                <option value="lv hypertrophy">LV Hypertrophy</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Max Heart Rate (thalch)</label>
+                            <input type="number" step="0.1" name="thalch" id="thalch" class="form-input" placeholder="e.g. 150" />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Exercise Induced Angina</label>
+                            <select name="exang" id="exang" class="form-input">
+                                <option value="false">False</option>
+                                <option value="true">True</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">ST Depression (oldpeak)</label>
+                            <input type="number" step="0.1" name="oldpeak" id="oldpeak" class="form-input" placeholder="e.g. 1.5" />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">ST Segment Slope</label>
+                            <select name="slope" id="slope" class="form-input">
+                                <option value="upsloping">Upsloping</option>
+                                <option value="flat">Flat</option>
+                                <option value="downsloping">Downsloping</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Number of Major Vessels (ca)</label>
+                            <input type="number" name="ca" id="ca" class="form-input" placeholder="0 to 3" />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Thalassemia (thal)</label>
+                            <select name="thal" id="thal" class="form-input">
+                                <option value="normal">Normal</option>
+                                <option value="fixed defect">Fixed Defect</option>
+                                <option value="reversable defect">Reversable Defect</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Post-COVID Indicator</label>
+                            <select name="after_covid" id="after_covid" class="form-input border-blue-200 bg-blue-50">
+                                <option value="false">False</option>
+                                <option value="true">True</option>
+                            </select>
+                            <input type="hidden" name="dataset" value="Cleveland" /> <!-- Auto-injecting baseline string -->
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <button type="submit" id="submitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition-transform transform active:scale-95 flex justify-center items-center">
+                            <span>Execute Prediction Pipeline</span>
+                            <svg id="loadingIcon" class="animate-spin ml-2 h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Result Section -->
+            <div class="w-full md:w-1/3 flex flex-col gap-6">
+                <!-- Status Box -->
+                <div id="resultBox" class="glass-panel rounded-2xl p-8 flex flex-col items-center justify-center text-center h-full min-h-[300px] transition-all duration-500 ease-in-out opacity-50">
+                    <div id="resultPlaceholder">
+                        <svg class="h-16 w-16 text-gray-300 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <h3 class="text-xl font-bold text-gray-400">Awaiting Data</h3>
+                        <p class="text-sm text-gray-400 mt-2">Submit patient biometrics to evaluate strict cardiovascular risk mapping.</p>
+                    </div>
+
+                    <div id="resultActive" class="hidden w-full">
+                        <div id="diagnosticIcon" class="mx-auto mb-4 bg-red-100 h-20 w-20 rounded-full flex items-center justify-center">
+                            <!-- Icon derived via JS -->
+                        </div>
+                        <h2 id="predictionText" class="text-3xl font-extrabold text-red-600 mb-2">High Risk Status</h2>
+                        <div class="bg-gray-100 rounded-lg py-3 px-4 mb-4">
+                            <span class="block text-sm text-gray-500 font-semibold mb-1">Calculated Probability</span>
+                            <span id="probabilityText" class="text-2xl font-bold text-gray-900">84.5%</span>
+                        </div>
+                        <p class="text-xs text-gray-500">Output bounds derived strictly via serialized SKLearn Logistic Regression.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('predictionForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submitBtn');
+            const loader = document.getElementById('loadingIcon');
+            const resultBox = document.getElementById('resultBox');
+            const placeholder = document.getElementById('resultPlaceholder');
+            const activeResult = document.getElementById('resultActive');
+            
+            // Visual toggle
+            btn.disabled = true;
+            loader.classList.remove('hidden');
+            resultBox.classList.add('opacity-50');
+
+            // Gather inputs
+            const formData = new FormData(this);
+            const dataObj = {};
+            formData.forEach((value, key) => { dataObj[key] = value; });
+
+            try {
+                // Post to API endpoint natively deployed alongside UI
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dataObj)
+                });
+                
+                const result = await response.json();
+                
+                if(result.status === 'success') {
+                    placeholder.classList.add('hidden');
+                    activeResult.classList.remove('hidden');
+                    resultBox.classList.remove('opacity-50');
+                    
+                    const isHighRisk = result.prediction === 1;
+                    
+                    document.getElementById('predictionText').innerText = result.message;
+                    document.getElementById('predictionText').className = `text-3xl font-extrabold mb-2 ${isHighRisk ? 'text-red-600' : 'text-green-600'}`;
+                    document.getElementById('probabilityText').innerText = `${result.probability}%`;
+                    
+                    document.getElementById('diagnosticIcon').className = `mx-auto mb-4 h-20 w-20 rounded-full flex items-center justify-center ${isHighRisk ? 'bg-red-100 text-red-600' : 'bg-green-100 text-green-600'}`;
+                    document.getElementById('diagnosticIcon').innerHTML = isHighRisk 
+                        ? `<svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`
+                        : `<svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`;
+                } else {
+                    alert("Analysis Failed: " + result.message);
+                }
+            } catch (error) {
+                console.error('Error executing predictions:', error);
+                alert("Network error connecting to /predict endpoint.");
+            } finally {
+                btn.disabled = false;
+                loader.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
